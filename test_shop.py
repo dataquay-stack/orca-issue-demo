@@ -33,6 +33,12 @@ class ShopTest(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(shop.main(["list", "--sort", "name"]), 2)
 
+    def test_sold_out_item(self):
+        cart = {}
+        with self.assertRaisesRegex(ValueError, "품절"):
+            shop.add(cart, "pen")
+        self.assertEqual(cart, {})
+
 
 if __name__ == "__main__":
     unittest.main()
