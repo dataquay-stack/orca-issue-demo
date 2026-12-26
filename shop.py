@@ -27,9 +27,16 @@ def total(cart):
     return sum(ITEMS[i]["price"] * q for i, q in cart.items())
 
 
+def list_items(sort=None):
+    items = list(ITEMS.items())
+    if sort == "price":
+        items.sort(key=lambda pair: pair[1]["price"])
+    return items
+
+
 def main(argv):
-    if argv[:1] == ["list"]:
-        for item_id, item in ITEMS.items():
+    if argv in (["list"], ["list", "--sort", "price"]):
+        for item_id, item in list_items(argv[2] if len(argv) == 3 else None):
             print(f"{item_id}\t{item['name']}\t{item['price']}원")
     elif argv[:1] == ["add"] and len(argv) == 2:
         try:
@@ -45,7 +52,7 @@ def main(argv):
             print(f"{ITEMS[item_id]['name']} x {qty}")
         print(f"합계 {total(cart)}원")
     else:
-        print("명령: list, add <상품>, cart", file=sys.stderr)
+        print("명령: list [--sort price], add <상품>, cart", file=sys.stderr)
         return 2
     return 0
 
