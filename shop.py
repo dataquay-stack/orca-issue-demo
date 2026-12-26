@@ -19,6 +19,8 @@ def load_cart():
 def add(cart, item_id, qty=1):
     if item_id not in ITEMS:
         raise ValueError(f"없는 상품이에요: {item_id}")
+    if ITEMS[item_id]["stock"] <= 0:
+        raise ValueError(f"품절이라 담을 수 없어요: {ITEMS[item_id]['name']}")
     cart[item_id] = cart.get(item_id, 0) + qty
     return cart
 

@@ -12,6 +12,12 @@ class ShopTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             shop.add({}, "cup")
 
+    def test_sold_out_item(self):
+        cart = {}
+        with self.assertRaisesRegex(ValueError, "품절"):
+            shop.add(cart, "pen")
+        self.assertEqual(cart, {})
+
 
 if __name__ == "__main__":
     unittest.main()
